@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler, MinMaxScaler
 
 st.set_page_config(
     page_title="CleanML - Smart Data Cleaning",
-    page_icon="ğŸ§¹",
+    page_icon="=ƒº¦",
     layout="wide"
 )
 
@@ -616,23 +616,23 @@ section[data-testid="stSidebar"] {background:linear-gradient(180deg,#eef2ff,#f0f
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown('<p class="main-title">ğŸ§¹ CleanML</p>', unsafe_allow_html=True)
+st.markdown('<p class="main-title">=ƒº¦ CleanML</p>', unsafe_allow_html=True)
 st.markdown(
-    '<p class="subtitle">Your data-cleaning playground â€” turn messy data into model-ready data.</p>',
+    '<p class="subtitle">Your data-cleaning playground GÇö turn messy data into model-ready data.</p>',
     unsafe_allow_html=True
 )
 st.markdown("""
 <div class="hero-panel">
   <div class="hero-kicker">LEVEL UP YOUR DATA</div>
-  <div class="hero-copy">Ready, set, clean! âœ¨</div>
+  <div class="hero-copy">Ready, set, clean! G£¿</div>
   <div class="hero-small">Upload your dataset, choose your ML algorithm, clean smartly and unlock your download.</div>
   <div style="margin-top:13px">
-    <span class="step-chip">ğŸ“‚ Upload</span><span class="step-chip">ğŸ¤– Choose model</span>
-    <span class="step-chip">ğŸ§¹ Clean</span><span class="step-chip">ğŸ† Download</span>
+    <span class="step-chip">=ƒôé Upload</span><span class="step-chip">=ƒñû Choose model</span>
+    <span class="step-chip">=ƒº¦ Clean</span><span class="step-chip">=ƒÅå Download</span>
   </div>
 </div>
 """, unsafe_allow_html=True)
-st.caption("A little progress bar for your data journey: inspect â†’ preprocess â†’ compare â†’ export")
+st.caption("A little progress bar for your data journey: inspect GåÆ preprocess GåÆ compare GåÆ export")
 st.divider()
 
 
@@ -640,7 +640,7 @@ st.divider()
 # 7. STEP 1 - UPLOAD DATASET
 # =========================================================
 
-st.header("1ï¸âƒ£ Upload Your Dataset")
+st.header("1n+ÅGâú Upload Your Dataset")
 
 uploaded_file = st.file_uploader(
     "Choose a CSV or Excel file",
@@ -651,8 +651,8 @@ uploaded_file = st.file_uploader(
 if uploaded_file is None:
     st.info("Upload a dataset to begin.")
     st.markdown(
-        "**CleanML workflow:** Upload â†’ Choose algorithm â†’ Choose target â†’ "
-        "Clean â†’ Customize (optional) â†’ View results â†’ Download"
+        "**CleanML workflow:** Upload GåÆ Choose algorithm GåÆ Choose target GåÆ "
+        "Clean GåÆ Customize (optional) GåÆ View results GåÆ Download"
     )
     st.stop()
 
@@ -693,7 +693,7 @@ except Exception as error:
 
 st.success(f"'{uploaded_file.name}' uploaded successfully.")
 
-with st.expander("ğŸ‘€ Preview uploaded dataset", expanded=True):
+with st.expander("=ƒæÇ Preview uploaded dataset", expanded=True):
     st.dataframe(original_df.head(10), use_container_width=True)
 
 overview = st.columns(4)
@@ -708,7 +708,7 @@ profile = st.columns(2)
 profile[0].metric("Numerical columns", numeric_count)
 profile[1].metric("Categorical columns", categorical_count)
 
-with st.expander("ğŸ” Data quality details"):
+with st.expander("=ƒöì Data quality details"):
     quality = pd.DataFrame({
         "Column": original_df.columns.astype(str),
         "Data type": original_df.dtypes.astype(str).values,
@@ -740,7 +740,7 @@ with st.expander("ğŸ” Data quality details"):
 # =========================================================
 
 st.divider()
-st.header("2ï¸âƒ£ Choose Your Machine Learning Algorithm")
+st.header("2n+ÅGâú Choose Your Machine Learning Algorithm")
 
 selected_model = st.selectbox(
     "Which algorithm are you preparing your data for?",
@@ -765,7 +765,7 @@ else:
 # =========================================================
 
 st.divider()
-st.header("3ï¸âƒ£ Choose Target / Output Column")
+st.header("3n+ÅGâú Choose Target / Output Column")
 
 target_column = st.selectbox(
     "Select the column you want to predict:",
@@ -796,14 +796,14 @@ auto_scale_method = (
 )
 
 st.divider()
-st.header("4ï¸âƒ£ Clean Your Data Automatically")
+st.header("4n+ÅGâú Clean Your Data Automatically")
 st.write(
     "CleanML will remove duplicate records, fill missing feature values, "
     "inspect numeric feature outliers, encode categorical features, and "
     "scale original numeric features when appropriate."
 )
 
-if st.button("âœ¨ Clean My Data", type="primary", use_container_width=True):
+if st.button("G£¿ Clean My Data", type="primary", use_container_width=True):
     try:
         with st.spinner("CleanML is analyzing and cleaning your dataset..."):
             cleaned, actions, summary, outlier_report = clean_dataset(
@@ -842,13 +842,13 @@ if st.button("âœ¨ Clean My Data", type="primary", use_container_width=True):
 # =========================================================
 
 st.divider()
-st.header("5ï¸âƒ£ Customize Cleaning (Optional)")
+st.header("5n+ÅGâú Customize Cleaning (Optional)")
 st.write(
     "Choose your own cleaning methods. Customized cleaning always starts "
     "from the original uploaded dataset."
 )
 
-with st.expander("âš™ï¸ Open customized cleaning options", expanded=False):
+with st.expander("GÜÖn+Å Open customized cleaning options", expanded=False):
     st.subheader("Missing-value settings")
 
     custom_missing_numeric = st.selectbox(
@@ -920,7 +920,7 @@ with st.expander("âš™ï¸ Open customized cleaning options", expanded=False):
         "likely identifier columns, and the target column are not scaled."
     )
 
-    if st.button("ğŸ› ï¸ Apply Customized Cleaning", use_container_width=True):
+    if st.button("=ƒ¢án+Å Apply Customized Cleaning", use_container_width=True):
         try:
             if custom_scaling == "Automatic based on algorithm":
                 scale_choice = auto_scale_method
@@ -987,7 +987,7 @@ if (
     outlier_report = st.session_state.get("outlier_report", [])
 
     st.divider()
-    st.header("6ï¸âƒ£ Cleaned Dataset Results")
+    st.header("6n+ÅGâú Cleaned Dataset Results")
 
     st.success(
         f"{st.session_state['cleaning_mode']} cleaning completed. "
@@ -1049,7 +1049,7 @@ if (
     download1, download2 = st.columns(2)
     with download1:
         st.download_button(
-            "â¬‡ï¸ Download cleaned CSV",
+            "G¼çn+Å Download cleaned CSV",
             data=csv_bytes,
             file_name="CleanML_Cleaned_Dataset.csv",
             mime="text/csv",
@@ -1058,7 +1058,7 @@ if (
 
     with download2:
         st.download_button(
-            "â¬‡ï¸ Download cleaned Excel",
+            "G¼çn+Å Download cleaned Excel",
             data=excel_bytes,
             file_name="CleanML_Cleaned_Dataset.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -1075,7 +1075,7 @@ if (
 
     if pdf_bytes is not None:
         st.download_button(
-            "ğŸ“„ Download cleaning report (PDF)",
+            "=ƒôä Download cleaning report (PDF)",
             data=pdf_bytes,
             file_name="CleanML_Cleaning_Report.pdf",
             mime="application/pdf"
@@ -1086,7 +1086,7 @@ if (
     if history:
         history_csv = pd.DataFrame(history).to_csv(index=False).encode("utf-8")
         st.download_button(
-            "ğŸ•’ Download cleaning history (CSV)",
+            "=ƒòÆ Download cleaning history (CSV)",
             data=history_csv,
             file_name="CleanML_Cleaning_History.csv",
             mime="text/csv"
