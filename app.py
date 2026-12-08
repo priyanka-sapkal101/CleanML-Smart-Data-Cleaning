@@ -1289,51 +1289,11 @@ st.divider()
 
 
 
-st.markdown(
-    '<p class="subtitle">'
-    'Your data-cleaning playground — turn messy data into model-ready data.'
-    '</p>',
-    unsafe_allow_html=True
-)
 
 
 
-st.markdown(
-    """
-<div style="
-    background: linear-gradient(135deg, #172554, #312e81);
-    padding: 30px;
-    border-radius: 18px;
-    color: white;
-    margin-bottom: 20px;
-">
-    <p style="color:#a5b4fc; font-weight:bold; letter-spacing:2px;">
-        LEVEL UP YOUR DATA
-    </p>
 
-    <h1 style="color:white; margin:10px 0;">
-        Ready, set, clean!
-    </h1>
 
-    <p style="color:#e0e7ff; font-size:16px;">
-        Upload your dataset, choose your ML algorithm,
-        clean smartly and unlock your download.
-    </p>
-
-    <p style="font-size:15px;">
-        📁 Upload &nbsp;&nbsp; 🤖 Choose model
-        &nbsp;&nbsp; 🧹 Clean &nbsp;&nbsp; ⬇️ Download
-    </p>
-</div>
-    """,
-    unsafe_allow_html=True
-)
-
-st.caption(
-    "Your data journey: Inspect → Preprocess → Compare → Export"
-)
-
-st.divider()
 
 
 # =========================================================
